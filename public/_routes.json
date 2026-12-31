@@ -1,0 +1,1 @@
+{ "version": 1, "include": ["/*"], "exclude": ["/", "/index.html", "/tai-khoan/", "/site.css", "/site.js", "/hinh.js", "/app-mat-bang.jpg", "/nguoi-lam.jpg", "/truoc.jpg", "/sau.jpg", "/favicon.ico", "/robots.txt"] }
