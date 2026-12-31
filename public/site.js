@@ -7,15 +7,17 @@ const THONG_TIN = {
   khuvuc: '',       // Khu vực nhận việc
   kinhnghiem: '',   // Số năm và loại công trình đã làm
   chungchi: '',     // Chứng chỉ nghề, nơi cấp
+  truoc: '',        // Ảnh một công trình trước khi làm, ví dụ /truoc.jpg
+  sau: '',          // Ảnh chính công trình đó sau khi làm, ví dụ /sau.jpg
   anh: '',          // Đường dẫn ảnh, đặt file tại public/nguoi-lam.jpg rồi ghi /nguoi-lam.jpg
 };
 const NHAN = {
   thuonghieu: 'Tên dịch vụ', ten: 'Họ tên', sdt: 'Số điện thoại', zalo: 'Số Zalo', khuvuc: 'Khu vực nhận việc',
-  kinhnghiem: 'Số năm kinh nghiệm, loại công trình đã làm', chungchi: 'Chứng chỉ nghề và nơi cấp', anh: 'Ảnh người làm, nên chụp tại công trình',
+  kinhnghiem: 'Số năm kinh nghiệm, loại công trình đã làm', chungchi: 'Chứng chỉ nghề và nơi cấp', anh: 'Ảnh người làm', truoc: 'Ảnh tủ điện trước khi làm', sau: 'Ảnh tủ điện sau khi làm',
 };
 document.querySelectorAll('[data-dien]').forEach(e => {
   const k = e.dataset.dien, v = THONG_TIN[k];
-  if (v && k === 'anh') { const i = new Image(); i.src = v; i.alt = THONG_TIN.ten || 'Người làm'; e.replaceChildren(i); }
+  if (v && ['anh', 'truoc', 'sau'].includes(k)) { const i = new Image(); i.src = v; i.alt = k === 'anh' ? THONG_TIN.ten || 'Người làm' : NHAN[k]; e.replaceChildren(i); }
   else e.textContent = v || `[${NHAN[k]}]`;
   e.classList.toggle('trong', !v);
 });

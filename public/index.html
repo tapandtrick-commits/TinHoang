@@ -4,210 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Điện an toàn cho nhà cấp 4</title>
-<meta name="description" content="Khảo sát điện nhà cấp 4, nâng cấp tủ điện, lắp CB chống giật và đi lại dây. Ba gói có phạm vi rõ ràng, kèm công cụ vẽ bố trí điện lên mặt bằng nhà bạn.">
+<meta name="description" content="Khảo sát điện nhà cấp 4, nâng cấp tủ điện, lắp CB chống giật và đi lại dây. Có công cụ vẽ bố trí điện lên mặt bằng nhà bạn.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Phudu:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 <style>
-.mo{background:var(--voi);padding-bottom:clamp(36px,6vw,72px)}
-.mo-luoi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center;padding-top:clamp(12px,3vw,36px)}
-h1{font-size:clamp(40px,5.7vw,70px);font-weight:700}
-.dan{font-size:19px;margin-top:20px;max-width:40ch}
-.hang{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.nha{background:#fff;border-radius:10px;padding:14px 14px 18px}
-.goi-chon{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--voi-nhat);padding:4px;border-radius:7px}
-.goi-chon button{border:0;border-radius:5px;background:none;min-height:46px;font-weight:600;font-size:15px;padding:4px;cursor:pointer;line-height:1.2}
-.goi-chon button[aria-pressed=true]{background:var(--muc);color:#fff}
-.nha svg{display:block;width:100%;height:auto;margin-top:10px}
-.nha svg text{font-family:"Be Vietnam Pro",Arial,sans-serif}
-#mota{min-height:5.1em;padding:0 4px;font-size:16px}
-#mota b{display:block;font-size:18px}
-#day path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-#day .ve{stroke-dasharray:1;animation:ve .7s ease-out}
-@keyframes ve{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.phan{padding:clamp(56px,8vw,104px) 0}
-.phan>.khung>p{margin-top:14px}
-.nguy{background:var(--muc);color:#fff}
-.nguy .khung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;padding:clamp(36px,5vw,56px) 0}
-.nguy h2{font-size:clamp(27px,3.4vw,38px)}
-.nguy ul{margin:0;padding-left:20px;display:grid;gap:8px}
-.nguy :focus-visible{outline-color:#fff}
-.bang{overflow-x:auto;margin-top:34px}
-table{border-collapse:collapse;width:100%;min-width:820px;table-layout:fixed}
-th,td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-bottom:1px solid var(--ke);font-weight:400}
-tbody th{width:150px;font-weight:600}thead th:first-child{width:150px}
-thead th{border-bottom:3px solid var(--muc);padding-bottom:12px}
-thead b{display:block;font:700 27px/1.15 Phudu,sans-serif}
-thead span,.gia small{font-size:15px;color:var(--mo)}
-.nen{background:var(--voi-nhat)}td.nen,th.nen,.nen+td,.nen+th{padding-left:18px}th.nen{border-radius:8px 8px 0 0}
-.gia td{font-size:20px;font-weight:700}.gia small{display:block;font-weight:400}
-.buoc{list-style:none;counter-reset:b;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
-.buoc li{counter-increment:b;border-top:3px solid var(--muc);padding-top:12px}
-.buoc li::before{content:counter(b);font:700 34px/1 Phudu,sans-serif;display:block;margin-bottom:8px}
-.buoc p{font-size:16px;margin-top:5px}
-.cu{background:var(--voi-nhat)}
-.cu .khung{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px 56px;align-items:center}
-.cu img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--ke)}
-.cu .chu p{margin-top:16px}
-.nguoi{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 64px;align-items:start}
-.anh{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;padding:24px;background:var(--voi-nhat);border-radius:8px;overflow:hidden}
-.anh.trong{padding:24px}.anh img{width:100%;height:100%;object-fit:cover}.anh:not(.trong){padding:0}
-.nguoi p{margin-top:16px}
-dl{margin:28px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr)}
-dt,dd{margin:0;padding:13px 0;border-bottom:1px solid var(--ke)}dt{font-weight:600}
-.cuoi{background:var(--voi);padding:clamp(48px,7vw,84px) 0 32px}
-.cuoi .chan{margin-top:56px;font-size:15px;max-width:80ch}
-@media (max-width:900px){
- .mo-luoi,.nguy .khung,.cu .khung,.nguoi{grid-template-columns:minmax(0,1fr)}
- .buoc{grid-template-columns:1fr;gap:20px}
- .buoc li{display:grid;grid-template-columns:44px minmax(0,1fr)}.buoc li::before{grid-row:1/3}
- .anh{max-width:320px;width:100%}
-}
+.mo{padding-bottom:clamp(40px,6vw,84px)}
+.mo-luoi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 64px;align-items:center;padding-top:clamp(8px,2vw,28px)}
+h1{font-size:clamp(42px,5.6vw,72px)}
+.dan{font-size:20px;margin-top:20px;max-width:26ch}
+.hang{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.nha svg{display:block;width:100%;height:auto}
+.chon{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border-bottom:2px solid #ffffff40}
+.chon button{border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;min-height:52px;padding:4px 2px;font-weight:600;color:#cfe0de;cursor:pointer}
+.chon button:hover{color:#fff}.chon button[aria-pressed=true]{color:var(--vang);border-color:var(--vang)}
+#mota{margin-top:14px;min-height:3.1em}
+.phan{padding:clamp(64px,9vw,124px) 0}
+.goi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:clamp(24px,4vw,48px)}
+.goi svg{display:block;width:100%;height:auto;margin-bottom:22px}
+.goi p{margin-top:4px}.goi .gio{color:var(--mo)}
+details{margin-top:48px;border-top:2px solid var(--dam)}
+summary{padding:16px 0;font-weight:600;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-top:1px solid var(--ke)}
+tbody th{width:150px}
+.day-hinh{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:36px 28px;font-weight:600;font-size:18px}
+.day-hinh svg{display:block;width:92px;height:92px;margin-bottom:14px}
+.nguy h2+p{margin-top:14px;max-width:52ch}
+.cu{background:var(--nhat);padding-bottom:0;overflow:hidden}
+.cu .dong{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+.cu h2{max-width:15ch}
+.cu img{display:block;width:100%;height:auto;margin-top:clamp(32px,5vw,56px);border-radius:14px 14px 0 0;border:5px solid var(--dam);border-bottom:0}
+.anh{display:grid;place-items:center;text-align:center;background:var(--nhat);border-radius:10px;overflow:hidden}
+.anh.trong{padding:20px;border-radius:10px}.anh img{width:100%;height:100%;object-fit:cover}
+.cap{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:clamp(64px,9vw,124px)}.cap .anh{aspect-ratio:4/3}
+.nguoi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+.nguoi .anh{aspect-ratio:1}
+dl{margin:28px 0 0;display:grid;gap:16px}dt{color:var(--mo);font-size:15px}dd{margin:0;font-size:19px;font-weight:500}
+.cuoi{padding:clamp(60px,8vw,104px) 0 36px}
+.cuoi dl{grid-template-columns:repeat(3,minmax(0,1fr))}.cuoi dt{color:#cfe0de}
+.cuoi small{display:block;margin-top:64px;font-size:15px;color:#cfe0de}
+@media (max-width:900px){.mo-luoi,.nguoi{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
- .bang{overflow:visible}table{min-width:0;display:block}tbody,thead,tr{display:block}
- thead{display:none}tr{padding:16px 0;border-bottom:1px solid var(--ke)}
- tbody th{display:block;width:auto;border:0;padding:0 0 6px;font-size:19px}
- td,td.nen,.nen+td{display:block;border:0;padding:6px 10px}
- td::before{content:attr(data-g);display:block;font-weight:600;font-size:15px;color:var(--mo)}
+ .goi{grid-template-columns:minmax(0,1fr)}.goi>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:center}.goi svg{margin:0}
+ .day-hinh{grid-template-columns:1fr 1fr}.day-hinh svg{width:76px;height:76px}
+ thead{display:none}table,tbody,tr,td,tbody th{display:block;width:auto}tr{border-top:1px solid var(--ke);padding:12px 0}th,td{border:0;padding:3px 0}td::before{content:attr(data-g) ": ";color:var(--mo)}
+ .cuoi dl{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:480px){.goi-chon button{font-size:13.5px}.dau .goi-dau{display:none}.hang .nut{width:100%}dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:4px}}
+@media (max-width:480px){.goi-dau{display:none}.hang .nut{width:100%}.chon button{font-size:14.5px}.cap{gap:12px}}
 </style>
 </head>
 <body>
-<div class="mo">
+<div class="toi mo">
 <header class="khung dau">
  <a class="hieu" href="/"><span data-dien="thuonghieu"></span></a>
- <a class="goi-dau" href="#lien-he" data-goi>Gọi <span data-dien="sdt"></span></a>
+ <a class="goi-dau" href="#lien-he" data-goi><span data-dien="sdt"></span></a>
  <a href="/tai-khoan/#dang-nhap">Đăng nhập</a>
 </header>
 <main class="khung mo-luoi">
  <div>
-  <h1>Làm lại điện nhà cấp 4 cho an toàn</h1>
-  <p class="dan">Khảo sát tận nhà, thay tủ điện, lắp CB chống giật, đi lại dây cũ. Bạn biết trước sẽ làm những gì và báo giá tách riêng vật tư với nhân công.</p>
-  <div class="hang"><a class="nut chinh" href="#lien-he" data-goi>Gọi đặt khảo sát</a><a class="nut" href="/tai-khoan/">Tự vẽ điện nhà bạn</a></div>
+  <h1>Điện an&nbsp;toàn cho nhà cấp 4</h1>
+  <p class="dan">Khảo sát, thay tủ điện, lắp chống giật, đi lại dây.</p>
+  <div class="hang"><a class="nut chinh" href="#lien-he" data-goi>Đặt khảo sát</a><a class="nut" href="/tai-khoan/">Tự vẽ điện nhà bạn</a></div>
  </div>
  <div class="nha">
-  <div class="goi-chon" role="group" aria-label="Xem nhà thay đổi theo từng gói"><button data-s="0" aria-pressed="false">Điện cũ</button><button data-s="1" aria-pressed="false">Cơ bản</button><button data-s="2" aria-pressed="true">Tiêu chuẩn</button><button data-s="3" aria-pressed="false">Toàn diện</button></div>
-  <svg viewBox="0 0 600 462" role="img" aria-labelledby="mota">
-   <g fill="none" stroke="#10363d" stroke-width="7"><path d="M40 24H560V334H40Z"/><path d="M230 24V232H390V24M390 232V150H560" stroke-width="5"/></g>
-   <g fill="#fff"><rect x="26" y="236" width="22" height="58"/><rect x="250" y="226" width="42" height="12"/><rect x="384" y="162" width="12" height="50"/><rect x="410" y="144" width="38" height="12"/><rect x="552" y="236" width="22" height="50"/></g>
-   <g fill="#446067" font-size="15" text-anchor="middle"><text x="164" y="212">Phòng khách</text><text x="310" y="184">Phòng ngủ</text><text x="491" y="116">Nhà tắm</text><text x="514" y="236">Bếp</text></g>
-   <g id="day"></g><g id="tb"></g><g id="tu"></g>
-  </svg>
+  <svg id="nha" viewBox="30 14 540 362" role="img" aria-labelledby="mota"></svg>
+  <div class="chon" role="group" aria-label="Xem nhà thay đổi theo từng gói"><button data-s="0">Điện cũ</button><button data-s="1">Cơ bản</button><button data-s="2">Tiêu chuẩn</button><button data-s="3">Toàn diện</button></div>
   <p id="mota" aria-live="polite"></p>
  </div>
 </main>
 </div>
 
-<section class="nguy"><div class="khung">
- <div><h2>Thấy một trong các dấu hiệu này, ngắt mạch đó ngay</h2><p style="margin-top:14px">Ngắt CB hoặc cầu dao nếu bạn tới được chỗ đó an toàn. Đừng chạm vào dây hay vỏ thiết bị. Rồi gọi thợ điện.</p></div>
- <ul><li>Ổ cắm, công tắc hoặc mối nối nóng, cháy xém</li><li>Mùi khét gần tủ điện hay ổ cắm</li><li>Dây trần chạm vào kim loại</li><li>Chạm vỏ máy giặt, bình nóng lạnh thấy tê tay</li></ul>
-</div></section>
-
 <section class="phan" id="goi"><div class="khung">
- <h2>Ba gói, gói sau gồm cả gói trước</h2>
- <p>Khảo sát xong mới chọn gói. Dây còn tốt thì không cần đi lại toàn bộ.</p>
- <div class="bang"><table>
-  <thead><tr><th scope="col"><span>Hạng mục</span></th><th scope="col"><b>Cơ bản</b><span>Thêm bảo vệ cho hệ thống còn tốt</span></th><th scope="col" class="nen"><b>Tiêu chuẩn</b><span>Thêm mạch riêng và nối đất</span></th><th scope="col"><b>Toàn diện</b><span>Đi lại toàn bộ dây</span></th></tr></thead>
+ <h2>Chọn mức phù hợp với nhà bạn</h2>
+ <div class="goi"><div><div data-tu="1"></div><div><h3>Cơ bản</h3><p>Thêm chống giật, giữ dây cũ</p><p class="gio">Nửa ngày đến 1 ngày</p></div></div><div><div data-tu="2"></div><div><h3>Tiêu chuẩn</h3><p>Tách mạch, thêm nối đất</p><p class="gio">1–2 ngày</p></div></div><div><div data-tu="3"></div><div><h3>Toàn diện</h3><p>Đi lại toàn bộ dây</p><p class="gio">3–6 ngày</p></div></div></div>
+ <details><summary>Xem chi tiết từng gói</summary><table>
+  <thead><tr><td></td><th scope="col">Cơ bản</th><th scope="col">Tiêu chuẩn</th><th scope="col">Toàn diện</th></tr></thead>
   <tbody>
-  <tr><th scope="row">Phù hợp khi</th><td data-g="Cơ bản">Dây còn tốt, đo cách điện đạt, chỉ thiếu bảo vệ</td><td data-g="Tiêu chuẩn" class="nen">Dây còn dùng được nhưng quá tải, thiếu ổ cắm, thiếu nối đất</td><td data-g="Toàn diện">Dây cũ hơn 20 năm, cách điện kém, nhà sắp sửa</td></tr>
-  <tr><th scope="row">Tủ điện</th><td data-g="Cơ bản">Tủ mới 4–6 module, CB tổng và chống giật 30 mA cho ổ cắm</td><td data-g="Tiêu chuẩn" class="nen">Tủ 8–12 module, chống giật riêng cho mạch ổ cắm và khu ướt, có chống sét lan truyền</td><td data-g="Toàn diện">Tủ 12–18 module, chừa 20% chỗ trống, sơ đồ mạch dán trong cửa tủ</td></tr>
-  <tr><th scope="row">Mạch và dây</th><td data-g="Cơ bản">Giữ mạch cũ, chọn lại CB cho khớp cỡ dây</td><td data-g="Tiêu chuẩn" class="nen">Mạch riêng cho máy lạnh, bình nóng lạnh, bếp từ; tách đèn và ổ cắm</td><td data-g="Toàn diện">Dây mới trong ống luồn, mỗi phòng một mạch ổ cắm</td></tr>
-  <tr><th scope="row">Nối đất</th><td data-g="Cơ bản">Cho bình nóng lạnh và máy giặt</td><td data-g="Tiêu chuẩn" class="nen">Cọc tiếp địa mới, dây nối đất về tủ và các mạch mới</td><td data-g="Toàn diện">Tới mọi ổ cắm và thiết bị vỏ kim loại</td></tr>
-  <tr><th scope="row">Ổ cắm và đèn</th><td data-g="Cơ bản">Thay ổ hỏng, khoảng 6 điểm</td><td data-g="Tiêu chuẩn" class="nen">Thay toàn bộ ổ cắm, thêm 4–6 điểm, thay đèn hỏng sang LED</td><td data-g="Toàn diện">Mặt ổ và công tắc đồng bộ, loại chống nước cho khu ướt, bố trí lại đèn</td></tr>
-  <tr><th scope="row">Kiểm tra cuối</th><td data-g="Cơ bản">Thử chống giật, kiểm tra siết đầu dây</td><td data-g="Tiêu chuẩn" class="nen">Đo cách điện, thử chống giật, đo điện trở đất</td><td data-g="Toàn diện">Biên bản đo đầy đủ và sơ đồ đi dây hoàn công</td></tr>
-  <tr><th scope="row">Thời gian</th><td data-g="Cơ bản">Nửa ngày đến 1 ngày</td><td data-g="Tiêu chuẩn" class="nen">1–2 ngày</td><td data-g="Toàn diện">3–6 ngày</td></tr>
-  <tr class="gia"><th scope="row">Giá ước tính</th><td data-g="Cơ bản">4–6 triệu đồng</td><td data-g="Tiêu chuẩn" class="nen">15–22 triệu đồng</td><td data-g="Toàn diện">30–50 triệu đồng</td></tr>
-  </tbody></table></div>
- <p>Giá ước tính cho nhà khoảng 60–80 m², chưa phải báo giá. Giá chốt có sau khi khảo sát.</p>
- <p>Báo giá riêng: nâng công suất công tơ với điện lực, điện mặt trời, kim thu sét, trát và sơn lại tường, đèn trang trí, camera, mạng.</p>
+  <tr><th scope="row">Phù hợp khi</th><td data-g="Cơ bản">Dây còn tốt, đo cách điện đạt, chỉ thiếu bảo vệ</td><td data-g="Tiêu chuẩn">Dây còn dùng được nhưng quá tải, thiếu ổ cắm, thiếu nối đất</td><td data-g="Toàn diện">Dây cũ hơn 20 năm, cách điện kém, nhà sắp sửa</td></tr>
+  <tr><th scope="row">Tủ điện</th><td data-g="Cơ bản">Tủ mới 4–6 module, CB tổng và chống giật 30 mA cho ổ cắm</td><td data-g="Tiêu chuẩn">Tủ 8–12 module, chống giật riêng cho mạch ổ cắm và khu ướt, có chống sét lan truyền</td><td data-g="Toàn diện">Tủ 12–18 module, chừa 20% chỗ trống, sơ đồ mạch dán trong cửa tủ</td></tr>
+  <tr><th scope="row">Mạch và dây</th><td data-g="Cơ bản">Giữ mạch cũ, chọn lại CB cho khớp cỡ dây</td><td data-g="Tiêu chuẩn">Mạch riêng cho máy lạnh, bình nóng lạnh, bếp từ; tách đèn và ổ cắm</td><td data-g="Toàn diện">Dây mới trong ống luồn, mỗi phòng một mạch ổ cắm</td></tr>
+  <tr><th scope="row">Nối đất</th><td data-g="Cơ bản">Cho bình nóng lạnh và máy giặt</td><td data-g="Tiêu chuẩn">Cọc tiếp địa mới, dây nối đất về tủ và các mạch mới</td><td data-g="Toàn diện">Tới mọi ổ cắm và thiết bị vỏ kim loại</td></tr>
+  <tr><th scope="row">Ổ cắm và đèn</th><td data-g="Cơ bản">Thay ổ hỏng, khoảng 6 điểm</td><td data-g="Tiêu chuẩn">Thay toàn bộ ổ cắm, thêm 4–6 điểm, thay đèn hỏng sang LED</td><td data-g="Toàn diện">Mặt ổ và công tắc đồng bộ, loại chống nước cho khu ướt, bố trí lại đèn</td></tr>
+  <tr><th scope="row">Kiểm tra cuối</th><td data-g="Cơ bản">Thử chống giật, kiểm tra siết đầu dây</td><td data-g="Tiêu chuẩn">Đo cách điện, thử chống giật, đo điện trở đất</td><td data-g="Toàn diện">Biên bản đo đầy đủ và sơ đồ đi dây hoàn công</td></tr>
+  <tr><th scope="row">Thời gian</th><td data-g="Cơ bản">Nửa ngày đến 1 ngày</td><td data-g="Tiêu chuẩn">1–2 ngày</td><td data-g="Toàn diện">3–6 ngày</td></tr>
+  </tbody></table></details>
 </div></section>
 
-<section class="phan" style="padding-top:0"><div class="khung">
- <h2>Từ cuộc gọi đến lúc bàn giao</h2>
- <ol class="buoc">
-  <li><h3>Gửi ảnh</h3><p>Tủ điện, công tơ, vài ổ cắm, danh sách thiết bị lớn, diện tích và số phòng.</p></li>
-  <li><h3>Khảo sát tại nhà</h3><p>60–90 phút, đo và ghi từng mục đạt hay không đạt, có ảnh kèm.</p></li>
-  <li><h3>Báo giá</h3><p>Đề xuất gói, liệt kê vật tư, tách riêng nhân công.</p></li>
-  <li><h3>Thi công</h3><p>Bắt đầu sau khi bạn duyệt phạm vi. Thợ có chứng chỉ phù hợp làm phần điện lưới.</p></li>
-  <li><h3>Đo và bàn giao</h3><p>Kết quả đo, sơ đồ tủ, nhãn từng CB, ảnh trước và sau.</p></li>
- </ol>
+<section class="toi phan nguy"><div class="khung">
+ <h2>Thấy một trong bốn dấu hiệu này?</h2>
+ <p>Ngắt mạch đó nếu tới được chỗ ngắt an toàn, đừng chạm vào dây hay vỏ máy, rồi gọi thợ điện.</p>
+ <ul class="day-hinh"><li><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="34" width="50" height="50" rx="11"/><path d="M33 53v12M49 53v12"/><path d="M62 38c-7-9 4-13 0-24 12 6 20 18 12 28" fill="#ffcb2e" stroke="#ffcb2e"/></svg>Ổ cắm nóng, cháy xém</li><li><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 82h56M28 82V62h40v20"/><path stroke="#ffcb2e" d="M34 50c-8-10 8-14 0-26M48 50c-8-10 8-20 0-34M62 50c-8-10 8-14 0-26"/></svg>Mùi khét</li><li><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="12" d="M8 48h24M64 48h24"/><path stroke="#ffcb2e" d="M34 42h28M34 48h28M34 54h28"/></svg>Dây trần</li><li><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="16" width="46" height="64" rx="6"/><circle cx="35" cy="54" r="14"/><path d="M22 28h8"/><path d="M80 24L68 46h13L70 68" stroke="#ffcb2e"/></svg>Chạm vỏ máy thấy tê</li></ul>
+</div></section>
+
+<section class="phan"><div class="khung">
+ <h2>Năm bước, báo giá trước khi làm</h2>
+ <ol class="day-hinh"><li><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="28" width="72" height="50" rx="8"/><path d="M34 28l6-10h16l6 10"/><circle cx="48" cy="53" r="14"/></svg>Gửi ảnh</li><li><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="12" width="52" height="72" rx="8"/><rect x="32" y="22" width="32" height="16" rx="3"/><circle cx="48" cy="60" r="13"/><path d="M48 60l7-7"/></svg>Khảo sát</li><li><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 10h36l14 14v62H24z"/><path d="M36 40h26M36 54h26M36 68h14"/></svg>Báo giá</li><li><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 12a20 20 0 00-18 28L14 66a10 10 0 0014 14l26-26a20 20 0 0027-25L68 42 54 40l-2-14z"/></svg>Thi công</li><li><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="14" width="64" height="68" rx="8"/><path d="M32 50l12 12 22-26"/></svg>Đo, bàn giao</li></ol>
 </div></section>
 
 <section class="phan cu"><div class="khung">
- <div class="chu"><h2>Vẽ điện lên mặt bằng nhà bạn</h2>
-  <p>Tải ảnh bản vẽ nhà, kéo ổ cắm, đèn, máy lạnh vào chỗ bạn muốn, rồi vẽ dây theo từng mạch. Công cụ ước tính số mét dây, dựng tủ điện và sơ đồ một sợi.</p>
-  <p>Gửi bản vẽ đó cho chúng tôi trước buổi khảo sát để hai bên nói về cùng một thứ.</p>
-  <div class="hang"><a class="nut" href="/tai-khoan/">Tạo tài khoản để vẽ</a></div></div>
- <img src="/app-mat-bang.jpg" width="1920" height="1140" loading="lazy" alt="Màn hình công cụ Bố trí điện mặt bằng: nhà cấp 4 mẫu với dây đèn, ổ cắm và máy lạnh vẽ theo màu từng mạch">
+ <div class="dong"><h2>Tự vẽ điện lên mặt bằng nhà bạn</h2><a class="nut" href="/tai-khoan/">Tạo tài khoản để vẽ</a></div>
+ <img src="/app-mat-bang.jpg" width="1920" height="1140" loading="lazy" alt="Công cụ Bố trí điện mặt bằng: nhà cấp 4 mẫu với dây đèn, ổ cắm và máy lạnh vẽ theo màu từng mạch">
 </div></section>
 
-<section class="phan" id="nguoi-lam"><div class="khung nguoi">
- <div class="anh" data-dien="anh"></div>
+<section class="phan" id="nguoi-lam"><div class="khung">
+ <div class="cap"><div class="anh" data-dien="truoc"></div><div class="anh" data-dien="sau"></div></div>
+ <div class="nguoi"><div class="anh" data-dien="anh"></div>
  <div><h2>Người làm điện cho nhà bạn</h2>
-  <p>Tôi nhận khảo sát và nâng cấp điện cho nhà cấp 4: thay tủ điện, lắp CB chống giật, đi lại dây cũ.</p>
-  <dl><dt>Họ tên</dt><dd><span data-dien="ten"></span></dd><dt>Kinh nghiệm</dt><dd><span data-dien="kinhnghiem"></span></dd><dt>Chứng chỉ</dt><dd><span data-dien="chungchi"></span></dd><dt>Khu vực</dt><dd><span data-dien="khuvuc"></span></dd></dl>
- </div>
+  <dl><div><dt>Họ tên</dt><dd><span data-dien="ten"></span></dd></div><div><dt>Kinh nghiệm</dt><dd><span data-dien="kinhnghiem"></span></dd></div><div><dt>Chứng chỉ</dt><dd><span data-dien="chungchi"></span></dd></div></dl></div></div>
 </div></section>
 
-<footer class="cuoi" id="lien-he"><div class="khung">
+<footer class="toi cuoi" id="lien-he"><div class="khung">
  <h2>Đặt buổi khảo sát</h2>
- <p style="margin-top:14px">Có sẵn ảnh tủ điện và công tơ thì gửi trước qua Zalo.</p>
- <dl style="max-width:620px"><dt>Điện thoại</dt><dd><a href="#lien-he" data-goi><span data-dien="sdt"></span></a></dd><dt>Zalo</dt><dd><span data-dien="zalo"></span></dd><dt>Khu vực</dt><dd><span data-dien="khuvuc"></span></dd></dl>
- <p class="chan">Công tơ và dây từ lưới vào công tơ thuộc điện lực, chúng tôi không can thiệp. Thông số trên trang là mức tham khảo, thợ phụ trách tính lại theo từng nhà.</p>
+ <dl><div><dt>Điện thoại</dt><dd><a href="#lien-he" data-goi><span data-dien="sdt"></span></a></dd></div><div><dt>Zalo</dt><dd><span data-dien="zalo"></span></dd></div><div><dt>Khu vực</dt><dd><span data-dien="khuvuc"></span></dd></div></dl>
+ <small>Công tơ và dây trước công tơ thuộc điện lực, chúng tôi không can thiệp.</small>
 </div></footer>
 
 <script src="/site.js"></script>
+<script src="/hinh.js"></script>
 <script>
 {
-// Minh họa ở đầu trang: vị trí thiết bị, đường dây và tủ điện theo từng gói.
-const M={den:'#c98500',o:'#1f6fe0',lanh:'#0b8577',nong:'#d9342b',bep:'#8a4fd8',cu:'#7b8587',dat:'#2c8a47'};
-const nen=(x,y)=>`<circle cx="${x}" cy="${y}" r="15" fill="#fff"/>`;
-const den=(x,y,c)=>`${nen(x,y)}<g fill="none" stroke="${c}" stroke-width="2.6"><circle cx="${x}" cy="${y}" r="12"/><path d="M${x-8.5} ${y-8.5}l17 17M${x+8.5} ${y-8.5}l-17 17"/></g>`;
-const oc=(x,y,c)=>`<rect x="${x-12}" y="${y-12}" width="24" height="24" rx="6" fill="#fff" stroke="${c}" stroke-width="2.6"/><g fill="${c}"><circle cx="${x-5}" cy="${y}" r="2.6"/><circle cx="${x+5}" cy="${y}" r="2.6"/></g>`;
-const may=(x,y,t,c)=>`<rect x="${x-24}" y="${y-13}" width="48" height="26" rx="5" fill="#fff" stroke="${c}" stroke-width="2.6"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">${t}</text>`;
-const D={
- cu:['M70 58V290','M70 96H135V150M135 96H310V140M310 96H366V204','M70 268H212V290M212 268H410V304M410 268H478V190M478 268H520V304','M310 96V58M366 96H420V60M420 88H528V60'],
- den:['M70 58V96H135V150','M135 150V126H310V140M310 126H374V136H478V190'],
- o1:['M70 58V290M70 268H212V290'],o2:['M212 268H366V204'],o3:['M212 268H410V304'],may:['M410 280H444V96H420V60'],
- o2r:['M70 58H84V254H366V204'],o3r:['M70 58H92V282H410V304'],
- lanh:['M70 58V52H270V58H290'],nong:['M70 58V38H528V60'],bep:['M70 58H100V316H498'],
- coc:['M58 70V354'],
- pe1:['M528 74V128H434V326H58','M420 74V128H434'],
- peBep:['M434 326H520V317'],
- peO:['M212 326V302','M378 326V200','M410 326V316','M58 300H64'],
-};
-const veo=(ds,c,w=4)=>ds.map(d=>`<path class="ve" pathLength="1" d="${d}" stroke="${c}" stroke-width="${w}"/>`).join('');
-const S=[
- {t:'Điện cũ thường gặp',m:'Một đường dây kéo khắp nhà, mối nối quấn băng keo, cầu dao không có chống giật, không có dây nối đất.',
-  d:()=>veo(D.cu,M.cu),k:[['Cầu dao',2,'#7b8587']]},
- {t:'Cơ bản: giữ dây, thêm bảo vệ',m:'Tủ mới có CB chống giật (RCCB) 30 mA cho ổ cắm. Bình nóng lạnh và máy giặt có dây nối đất.',
-  d:()=>veo(D.cu,M.cu)+veo([...D.coc,...D.pe1],M.dat,3),k:[['Tổng',2],['RCCB',2,'#10363d'],['CB',1,M.cu],['CB',1,M.cu]]},
- {t:'Tiêu chuẩn: tách mạch theo thiết bị',m:'Máy lạnh, bình nóng lạnh, bếp từ mỗi thứ một mạch. Quá tải ở bếp không làm tắt đèn cả nhà.',
-  d:()=>veo(D.den,M.den)+veo([...D.o1,...D.o2,...D.o3,...D.may],M.o)+veo(D.lanh,M.lanh)+veo(D.nong,M.nong)+veo(D.bep,M.bep)+veo([...D.coc,...D.pe1,...D.peBep],M.dat,3),
-  k:[['Tổng',2],['Sét',2,'#446067'],['Đèn',1,M.den],['Ổ cắm',2,M.o],['Nóng',2,M.nong],['Lạnh',1,M.lanh],['Bếp',1,M.bep]]},
- {t:'Toàn diện: dây mới cả nhà',m:'Dây mới nằm trong ống luồn, mỗi phòng một mạch ổ cắm, nối đất tới mọi ổ cắm. Tủ còn chỗ để thêm mạch sau này.',
-  d:()=>veo(D.den,M.den)+veo([...D.o1,...D.o2r,...D.o3r,...D.may],M.o)+veo(D.lanh,M.lanh)+veo(D.nong,M.nong)+veo(D.bep,M.bep)+veo([...D.coc,...D.pe1,...D.peBep,...D.peO],M.dat,3),
-  k:[['Tổng',2],['Sét',2,'#446067'],['Đèn',1,M.den],['Khách',2,M.o],['Ngủ',2,M.o],['Bếp',2,M.o],['Nóng',2,M.nong],['Lạnh',1,M.lanh],['Từ',1,M.bep],['Trống',3,null]]},
-];
-const $=s=>document.querySelector(s);
-function chon(i){
- const s=S[i],moi=i>1,c=k=>moi?M[k]:M.cu;
- document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===i));
- $('#mota').innerHTML=`<b>${s.t}</b>${s.m}`;$('#day').innerHTML=s.d();
- let h=den(135,150,c('den'))+den(310,140,c('den'))+den(478,190,c('den'));
- [[70,290],[212,290],[366,204],[410,304]].forEach(p=>h+=oc(...p,c('o')));
- h+=may(310,58,'Lạnh',c('lanh'))+may(420,60,'Giặt',c('o'))+may(528,60,'Nóng',c('nong'))+may(520,304,'Bếp',c('bep'));
- if(i===0)[[135,96],[310,96],[212,268],[410,268]].forEach(([x,y])=>h+=`<rect x="${x-9}" y="${y-6}" width="18" height="12" rx="3" fill="#10363d"/>`);
- if(i>0)h+=`<path d="M44 354H72M49 361H67M54 368H62" stroke="${M.dat}" stroke-width="3.5" stroke-linecap="round"/>`;
- h+='<rect x="52" y="44" width="36" height="26" fill="#fff" stroke="#10363d" stroke-width="3"/><path d="M52 70L88 44V70Z" fill="#10363d"/>';
- $('#tb').innerHTML=h;
- const w=26;let x=90,t='<rect x="80" y="362" width="488" height="92" rx="7" fill="#e6f1ef"/><rect x="90" y="402" width="468" height="8" fill="#9dbfba"/>';
- s.k.forEach(([n,m,mau])=>{const W=m*w;t+=mau===null?`<rect x="${x+1}" y="376" width="${W-2}" height="50" rx="3" fill="none" stroke="#446067" stroke-width="1.5" stroke-dasharray="4 4"/>`:`<rect x="${x+1}" y="376" width="${W-2}" height="50" rx="3" fill="#fff" stroke="#10363d" stroke-width="1.5"/><rect x="${x+1}" y="376" width="${W-2}" height="8" rx="3" fill="${mau||'#10363d'}"/><rect x="${x+W/2-5}" y="393" width="10" height="19" rx="2" fill="${mau||'#c92a20'}"/>`;
-  t+=`<text x="${x+W/2}" y="443" text-anchor="middle" font-size="${m===1?10:11.5}" fill="#10363d">${n}</text>`;x+=W;});
- $('#tu').innerHTML=t;
-}
+const MOTA=['Một đường dây cho cả nhà, không chống giật, không nối đất.','Giữ dây cũ. Thêm CB chống giật cho ổ cắm, nối đất cho máy giặt và bình nóng lạnh.','Máy lạnh, bình nóng lạnh, bếp từ mỗi thứ một mạch riêng.','Dây mới cả nhà, mỗi phòng một mạch ổ cắm, ổ nào cũng nối đất.'];
+const chon=i=>{document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===i));document.querySelector('#nha').innerHTML=HINH.nha(i);document.querySelector('#mota').textContent=MOTA[i];};
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>chon(+b.dataset.s));chon(2);
+document.querySelectorAll('[data-tu]').forEach(e=>e.innerHTML=HINH.tu(+e.dataset.tu));
 }
 </script>
 </body>

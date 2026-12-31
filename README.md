@@ -9,7 +9,7 @@ App web một trang để bố trí điện cho nhà ở:
 
 ## Các trang
 
-- `/` (`public/index.html`): giới thiệu dịch vụ. Tên, số điện thoại, ảnh... điền ở đầu `public/site.js`; ô trống hiện khung nét đứt.
+- `/` (`public/index.html`): giới thiệu dịch vụ. Tên, số điện thoại, ảnh... điền ở đầu `public/site.js`; ô trống hiện khung nét đứt. Hình vẽ nhà và tủ điện nằm trong `public/hinh.js`.
 - `/tai-khoan/`: tạo tài khoản, đăng nhập.
 - `/app/` (`public/app/index.html`): app, chỉ mở được sau khi đăng nhập. Không cần build.
 - `functions/`: đăng ký, đăng nhập và chặn trang (Pages Functions). Tài khoản lưu trong Cloudflare D1, bảng ở `migrations/`.
