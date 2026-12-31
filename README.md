@@ -12,6 +12,7 @@ App web một trang để bố trí điện cho nhà ở:
 - `/` (`public/index.html`): giới thiệu dịch vụ. Tên, số điện thoại, ảnh... điền ở đầu `public/site.js`; ô trống hiện khung nét đứt. Hình vẽ nhà và tủ điện nằm trong `public/hinh.js`.
 - `/tai-khoan/`: tạo tài khoản, đăng nhập.
 - `/app/` (`public/app/index.html`): app, chỉ mở được sau khi đăng nhập. Không cần build.
+- `/cau-hinh/` (`public/cau-hinh/index.html`): cấu hình dây cắm WAGO WINSTA MIDI 3 cực trên mặt bằng, tự chọn mã cáp và xuất bảng vật tư. Mã hàng theo catalog WINSTA 2026/2, khai trong `BC` và hàm `macap`. Cũng cần đăng nhập như app.
 - `functions/`: đăng ký, đăng nhập và chặn trang (Pages Functions). Tài khoản lưu trong Cloudflare D1, bảng ở `migrations/`.
 
 Mọi đường dẫn mặc định cần đăng nhập. Thêm file công khai mới thì khai đúng từng đường dẫn trong `exclude` của `public/_routes.json`, không dùng `*` vì có thể mở lối vào app.
