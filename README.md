@@ -7,14 +7,33 @@ App web một trang để bố trí điện cho nhà ở:
 - **Sơ đồ một sợi:** tự vẽ theo nguồn cấp của từng thiết bị, có tiết diện dây và tải từng mạch.
 - Bảng vật tư, lưu trong trình duyệt (IndexedDB), xuất ảnh PNG và file sao lưu .json.
 
-Không cần build: toàn bộ app nằm trong `index.html`.
+## Các trang
 
-## Deploy lên Cloudflare Pages
+- `/` (`public/index.html`): giới thiệu dịch vụ. Tên, số điện thoại, ảnh... điền ở đầu `public/site.js`; ô trống hiện khung nét đứt.
+- `/tai-khoan/`: tạo tài khoản, đăng nhập.
+- `/app/` (`public/app/index.html`): app, chỉ mở được sau khi đăng nhập. Không cần build.
+- `functions/`: đăng ký, đăng nhập và chặn trang (Pages Functions). Tài khoản lưu trong Cloudflare D1, bảng ở `migrations/`.
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → chọn repo này.
-2. Framework preset: **None**. Build command: để trống. Build output directory: `/`.
-3. Save and Deploy. Mỗi lần push lên nhánh `main`, Cloudflare tự cập nhật trang.
+Mọi đường dẫn mặc định cần đăng nhập. Thêm file công khai mới thì khai đúng từng đường dẫn trong `exclude` của `public/_routes.json`, không dùng `*` vì có thể mở lối vào app.
 
-Trang `*.pages.dev` mặc định ai có link cũng mở được. Muốn giới hạn người xem, bật Cloudflare Access cho project.
+## Chạy thử trên máy
+
+```
+npx wrangler d1 migrations apply bo-tri-dien --local
+npx wrangler pages dev
+```
+
+## Đưa lên Cloudflare Pages
+
+Project `bo-tri-dien` đang được tải lên thủ công, chưa nối GitHub: đẩy lên `main` không tự cập nhật trang.
+
+1. Tạo database một lần: `npx wrangler d1 create bo-tri-dien`, chép `database_id` vào `wrangler.toml`.
+2. Tạo bảng: `npx wrangler d1 migrations apply bo-tri-dien --remote`.
+3. Tải lên: `npx wrangler pages deploy`.
+4. Trong Settings > Runtime của project, đặt **Fail closed** để app không mở tự do khi hết hạn mức miễn phí trong ngày.
+
+Chưa có database thì không ai đăng nhập được, nên đừng bỏ qua bước 1 và 2.
+
+Trang `*.pages.dev` mở công khai; riêng app cần tài khoản.
 
 Số liệu vật tư và tải chỉ để báo giá sơ bộ, cần kiểm tra lại khi khảo sát thực tế.

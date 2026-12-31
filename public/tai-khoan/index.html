@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tài khoản - Bố trí điện mặt bằng</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Phudu:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+body{background:var(--voi);min-height:100vh}
+.cot{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:40px 88px;align-items:start;padding:clamp(20px,6vh,72px) 0 60px}
+.the{background:#fff;border-radius:10px;padding:clamp(20px,4vw,34px)}
+h1{font-size:clamp(28px,4vw,36px)}
+.chon{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--muc);border-radius:6px;margin-bottom:26px;overflow:hidden}
+.chon button{border:0;background:none;min-height:46px;font-weight:600;cursor:pointer}
+.chon button[aria-pressed=true]{background:var(--muc);color:#fff}
+.chon button:focus-visible{outline-offset:-5px}.chon button[aria-pressed=true]:focus-visible{outline-color:#fff}
+form{display:grid;gap:18px;margin-top:22px}
+label{font-weight:600;display:block;margin-bottom:5px}
+.o{position:relative}
+input{width:100%;height:50px;border:1.5px solid #6d8a8f;border-radius:6px;padding:0 13px;background:#fff}
+input[aria-invalid=true]{border-color:var(--do);border-width:2px}
+#mk{padding-right:76px}
+#hien{position:absolute;right:4px;top:4px;height:42px;padding:0 12px;border:0;background:none;font-weight:600;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.nho{font-size:15px;color:var(--mo);margin-top:5px}
+.loi{color:#a92018;font-size:15px;font-weight:500;margin-top:5px}
+.loi:empty{display:none}
+#gui{width:100%}#gui:disabled{opacity:.65;cursor:progress}
+.phu{padding-top:34px}
+.phu h2{font-size:clamp(28px,3.6vw,40px)}
+.phu ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px;max-width:46ch}
+.phu li{padding-left:18px;border-left:4px solid var(--muc)}
+[hidden]{display:none!important}
+@media (max-width:820px){.cot{grid-template-columns:minmax(0,1fr)}.phu{padding-top:0}}
+</style>
+</head>
+<body>
+<header class="khung dau"><a class="hieu" href="/"><span data-dien="thuonghieu"></span></a><a href="/">Về trang chủ</a></header>
+<main class="khung cot">
+ <section class="the">
+  <div class="chon" role="group" aria-label="Chọn việc cần làm"><button type="button" id="tDk" aria-pressed="true">Tạo tài khoản</button><button type="button" id="tDn" aria-pressed="false">Đăng nhập</button></div>
+  <h1 id="td">Tạo tài khoản</h1>
+  <form id="f" novalidate>
+   <div id="hangTen"><label for="ten">Họ tên</label><input id="ten" name="name" autocomplete="name" maxlength="80" aria-describedby="lTen"><p class="loi" id="lTen"></p></div>
+   <div><label for="em">Email</label><input id="em" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="lEm"><p class="loi" id="lEm"></p></div>
+   <div><label for="mk">Mật khẩu</label><div class="o"><input id="mk" name="password" type="password" autocomplete="new-password" maxlength="200" aria-describedby="nMk lMk"><button type="button" id="hien" aria-controls="mk" aria-pressed="false">Hiện</button></div><p class="nho" id="nMk">Ít nhất 10 ký tự.</p><p class="loi" id="lMk"></p></div>
+   <p class="loi" id="lChung" role="alert"></p>
+   <button class="nut chinh" id="gui">Tạo tài khoản</button>
+   <p class="nho" id="rieng">Chúng tôi lưu họ tên và email để mở tài khoản và liên hệ về yêu cầu của bạn. Mật khẩu được băm trước khi rời máy bạn.</p>
+   <p class="nho" id="quen" hidden>Quên mật khẩu? Liên hệ <span data-dien="sdt"></span> để được đặt lại.</p>
+  </form>
+ </section>
+ <aside class="phu">
+  <h2>Vẽ điện nhà bạn trước khi gọi thợ</h2>
+  <ul><li>Tải ảnh mặt bằng, kéo ổ cắm, đèn, máy lạnh vào đúng chỗ.</li><li>Vẽ dây theo mạch và xem ước tính số mét dây.</li><li>Xuất ảnh gửi cho thợ, đỡ phải tả qua điện thoại.</li></ul>
+  <p style="margin-top:22px">Bản vẽ lưu trên trình duyệt của máy bạn. Đổi máy thì tải file sao lưu trong app rồi mở lại.</p>
+ </aside>
+</main>
+<script src="/site.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);let dk=location.hash!=='#dang-nhap',ban=false;
+const O={name:['#ten','#lTen'],email:['#em','#lEm'],password:['#mk','#lMk']};
+function loi(k,m){if(!O[k]){$('#lChung').textContent=m;return;}const[i,l]=O[k];$(l).textContent=m;$(i).setAttribute('aria-invalid','true');}
+function sach(){$('#lChung').textContent='';for(const[i,l]of Object.values(O)){$(l).textContent='';$(i).removeAttribute('aria-invalid');}}
+function che(v){dk=v;sach();const t=dk?'Tạo tài khoản':'Đăng nhập';$('#td').textContent=$('#gui').textContent=t;$('#hangTen').hidden=$('#rieng').hidden=$('#nMk').hidden=!dk;$('#quen').hidden=dk;$('#mk').autocomplete=dk?'new-password':'current-password';$('#tDk').setAttribute('aria-pressed',dk);$('#tDn').setAttribute('aria-pressed',!dk);history.replaceState(null,'',dk?'#tao-tai-khoan':'#dang-nhap');}
+$('#tDk').onclick=()=>{if(!ban)che(true)};$('#tDn').onclick=()=>{if(!ban)che(false)};che(dk);
+$('#hien').onclick=()=>{const m=$('#mk'),h=m.type==='password';m.type=h?'text':'password';$('#hien').textContent=h?'Ẩn':'Hiện';$('#hien').setAttribute('aria-pressed',h);};
+// Đổi chuỗi muối hoặc số vòng ở đây sẽ làm mọi mật khẩu cũ không đăng nhập được.
+async function khoa(email,mk){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(mk.normalize('NFKC')),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:e.encode('bo-tri-dien|v1|'+email)},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+$('#f').onsubmit=async ev=>{
+ ev.preventDefault();if(ban)return;sach();
+ const name=$('#ten').value.trim(),email=$('#em').value.trim().toLowerCase(),mk=$('#mk').value;
+ if(dk&&!name)loi('name','Nhập họ tên của bạn.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))loi('email','Email chưa đúng, ví dụ đúng: ten@gmail.com.');
+ if(dk&&[...mk].length<10)loi('password','Mật khẩu cần ít nhất 10 ký tự.');else if(!mk)loi('password','Nhập mật khẩu.');
+ const sai=$('[aria-invalid=true]');if(sai){sai.focus();return;}
+ ban=true;const g=$('#gui');g.disabled=true;g.textContent=dk?'Đang tạo tài khoản…':'Đang đăng nhập…';
+ try{
+  const r=await fetch(dk?'/api/dang-ky':'/api/dang-nhap',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,key:await khoa(email,mk)})});
+  if(r.ok){location.href='/app/';return;}
+  const d=await r.json().catch(()=>({}));
+  if(r.status===409)che(false);
+  loi(d.field,d.error||'Không gửi được. Hãy thử lại sau ít phút.');$('[aria-invalid=true]')?.focus();
+ }catch(e){loi('','Không kết nối được. Kiểm tra mạng rồi thử lại.');}
+ ban=false;g.disabled=false;g.textContent=dk?'Tạo tài khoản':'Đăng nhập';
+};
+}
+</script>
+</body>
+</html>

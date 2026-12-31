@@ -1001,7 +1001,12 @@ function projDlg(){
   <h3 class="sec">Đã lưu trong trình duyệt này</h3>
   <div class="plist">${idx.length?idx.map(p=>`<div class="prow${p.id===curId?' cur':''}" data-id="${esc(p.id)}"><div class="pn">${esc(p.name||'Không tên')}<small>${new Date(p.t).toLocaleString('vi-VN')}${p.id===curId?' · đang mở':''}</small></div>${p.id===curId?'':`<button class="b" data-open>Mở</button>`}<button class="b del" data-pdel>Xóa</button></div>`).join(''):'<p class="note" style="padding:0 10px">Chưa có bản vẽ nào.</p>'}</div>
   <p>Bản vẽ chỉ lưu trên trình duyệt của máy này. Tải file sao lưu để giữ an toàn hoặc mở trên máy khác.</p>
-  <div class="acts"><button class="b${canSave()?'':' hidden'}" id="pExp">Tải file sao lưu</button><button class="b pri" data-x>Xong</button></div>`,()=>{
+  <div class="acts"><button class="b${canSave()?'':' hidden'}" id="pExp">Tải file sao lưu</button><button class="b pri" data-x>Xong</button></div>
+  <h3 class="sec">Tài khoản</h3>
+  <p id="accWho">Đăng xuất không xóa bản vẽ trên máy này.</p>
+  <div class="acts"><a class="b" href="/" style="display:inline-flex;align-items:center;text-decoration:none">Trang giới thiệu</a><button class="b" id="accOut">Đăng xuất</button></div>`,()=>{
+  fetch('/api/toi').then(r=>r.ok?r.json():null).then(u=>{const e=$('#accWho');if(u&&e)e.textContent=`Đang đăng nhập: ${u.email}. Đăng xuất không xóa bản vẽ trên máy này.`;}).catch(()=>{});
+  $('#accOut').onclick=async()=>{try{clearTimeout(saveT);await doSave();const r=await fetch('/api/dang-xuat',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok)throw 0;location.href='/';}catch(e){toast('Chưa đăng xuất được, hãy thử lại');}};
   $('#pNew').onclick=()=>{imgMode='new';$('#fileImg').click();};
   $('#pBg').onclick=()=>{imgMode='bg';$('#fileImg').click();};
   $('#pSample').onclick=openSample;
