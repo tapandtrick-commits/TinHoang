@@ -25,7 +25,7 @@ button{cursor:pointer}
 .brand{font-weight:700;font-size:16px;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .brand i{display:inline-block;width:18px;height:18px;border-radius:4px;background:var(--acc);position:relative}
 .brand i::after{content:"";position:absolute;inset:4px 7px;background:#fff;clip-path:polygon(60% 0,0 60%,45% 60%,30% 100%,100% 38%,55% 38%)}
-#pname{flex:1;max-width:340px;background:transparent;border:1px solid transparent;border-radius:6px;color:#fff;padding:5px 8px;font-size:16px}
+#pname{text-overflow:ellipsis;flex:1;max-width:340px;background:transparent;border:1px solid transparent;border-radius:6px;color:#fff;padding:5px 8px;font-size:16px}
 #pname:hover,#pname:focus{border-color:#3a4048;background:#1f2328}
 #saved{font-size:13px;color:#9aa1a9;white-space:nowrap}
 .top .sp{flex:1}
@@ -34,49 +34,82 @@ button{cursor:pointer}
 .tb.pri{background:var(--acc)}.tb.pri:hover{background:#c92d24}
 .tb svg{width:16px;height:16px}
 
-.app{position:relative;flex:1;display:grid;grid-template-columns:240px minmax(0,1fr) 330px;min-height:0}
+.app{--pw:240px;position:relative;flex:1;display:grid;grid-template-columns:var(--pw) minmax(0,1fr) 330px;min-height:0}
 .side{background:var(--bg);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 #pal{border-right:1px solid var(--line)}
 #side{border-left:1px solid var(--line)}
 .sh{display:flex;align-items:center;gap:8px;padding:12px 14px 8px}
 .sh h2{font-size:15px;margin:0;flex:1}
 .sh .x{display:none}
+.tabs+.scrl{padding-top:12px}.tabs+.scrl .note:first-child{margin-top:0}
 .scrl{overflow:auto;flex:1;padding:0 14px 16px;-webkit-overflow-scrolling:touch}
 #palq{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--chip);font-size:16px;margin:0 0 8px}
 .pg h3{font-size:13px;color:var(--mute);font-weight:600;margin:14px 0 6px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .pi{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 4px 7px;font-size:12.5px;line-height:1.25;text-align:center;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:84px}
 .pi:hover{border-color:var(--acc2)}
+.pi>svg.sy{color:#15181c;border-radius:8px;background:light-dark(transparent,#fff)}
 .pi svg{width:38px;height:38px;flex:none;pointer-events:none}
 .pi span{pointer-events:none}
 
-.stage{position:relative;background:var(--stage);min-height:0;overflow:hidden}
+.stage{container-type:inline-size;position:relative;background:var(--stage);min-height:0;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;-webkit-user-select:none;user-select:none}
 #cv.wire,#cv.scale{cursor:crosshair}
 .it{cursor:grab}
-.tools{position:absolute;left:252px;top:70px;display:flex;flex-direction:column;gap:6px;z-index:3}
-.zoom{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:3}
+.tools,.zoom{position:absolute;z-index:3;display:flex;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;box-shadow:0 1px 3px #0002}
+.tools{left:calc(var(--pw) + 12px);top:70px;flex-direction:column}
+.zoom{right:12px;top:12px}
 .modesw{position:absolute;left:12px;top:12px;z-index:3;display:flex;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;box-shadow:0 1px 3px #0002}
 .modesw button{height:38px;border:0;background:none;border-radius:9px;padding:0 12px;font-weight:600;font-size:14px;white-space:nowrap}
 .modesw button.on{background:var(--ink);color:var(--bg)}
-.pmode [data-tool=wire],.pmode [data-tool=scale]{display:none!important}
-.t{height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:500;box-shadow:0 1px 3px #0002}
+@media (hover:hover){.modesw button:not(.on):hover,.t:not(.on):hover{background:var(--chip)}}
+.pmode [data-tool]{display:none!important}
+@media (min-width:1025px){.pmode .tools{display:none}}
+.t{height:38px;min-width:38px;border:0;background:none;border-radius:9px;padding:0 10px;display:flex;align-items:center;justify-content:flex-start;gap:8px;font-size:14px;font-weight:500}
+.zoom .t{justify-content:center}
+@container (max-width:600px){.zoom .t span{display:none}}
 .t svg{width:20px;height:20px;flex:none}
-.t.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.t.on{background:var(--ink);color:var(--bg)}
 .t.mob{display:none}
-.ctx{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px #0003;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;z-index:4}
+.ctx{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(720px,calc(100% - 24px));background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px #0003;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px;z-index:4}
 .ctx[hidden]{display:none}
-.ctx .lbl{font-weight:600;font-size:14px}
-.ctx .hint{flex-basis:100%;font-size:13px;color:var(--mute)}
-.ctx input[type=text],.ctx input[type=number],.ctx select,.f input,.f select{height:40px;border:1px solid var(--line);border-radius:8px;background:var(--chip);padding:0 9px;font-size:16px}
-.ctx input[type=text]{flex:1 1 140px}
-.ctx input[type=number]{width:92px}
+.ch{display:flex;align-items:center;gap:8px 10px}
+.ch.wr{flex-wrap:wrap}
+.ci{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:9px;background:light-dark(var(--chip),#fff);color:#15181c}
+.ci svg{width:28px;height:28px}
+.ct{flex:1;font-weight:600;font-size:15px;line-height:1.25}
+.ct small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.ca{display:flex;gap:6px;flex:none}
+.ctx button *{pointer-events:none}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.ib svg{width:18px;height:18px;flex:none}
+.ib.io{width:40px;padding:0}
+.cf{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end}
+.fl{display:flex;flex-direction:column;gap:3px;flex:1 1 150px}
+.fl>span:first-child{font-size:12.5px;font-weight:500;color:var(--mute)}
+.fl.lg{flex:2 1 210px}.fl.sm{flex:0 0 104px}
+.fl input,.fl select{width:100%}
+.ctx .hint{font-size:13px;color:var(--mute)}
+.ctx .hint.warn{color:var(--warn)}
+.ctx input[type=text],.ctx select,.f input,.f select{height:40px;border:1px solid var(--line);border-radius:8px;background-color:var(--chip);padding:0 10px;font-size:16px}
+.un{display:flex;align-items:center;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--chip);padding-right:10px;color:var(--mute);font-size:14px}
+.un input{flex:1;width:100%;height:100%;border:0;background:none;padding:0 4px 0 10px;font-size:16px;color:var(--ink);outline:0;appearance:textfield;-moz-appearance:textfield}
+.un input::-webkit-inner-spin-button{display:none}
+.un:focus-within{outline:2px solid var(--acc2);outline-offset:2px}
+.ctx select,.circ select{appearance:none;-webkit-appearance:none;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%237a828b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:12px}
+.ctx select{padding-right:28px}
+option{background:var(--bg);color:var(--ink)}
+@container (max-width:500px){
+ .ch .ib:not(.tx){width:40px;padding:0}.ch .ib:not(.tx) span{display:none}
+ .ch.wr .ca{flex:1 1 100%}.ch.wr .ca .b{flex:1 1 auto;padding:0 6px;font-size:13px}
+}
 .b{height:40px;border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:0 12px;font-size:14px;font-weight:500;white-space:nowrap}
 .b:hover{border-color:var(--acc2)}
+.sh .x{align-items:center}
 .b.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
-.b.del{color:var(--warn)}
+.b.del{color:var(--warn)}.b.del:hover{border-color:var(--warn)}
 .chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:40px}
-.chk input{width:20px;height:20px}
+.chk input{width:20px;height:20px;margin:0;accent-color:var(--acc)}
 .empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--mute);text-align:center;padding:20px}
 
 .tabs{display:flex;gap:4px;padding:10px 14px 0;border-bottom:1px solid var(--line)}
@@ -85,18 +118,24 @@ button{cursor:pointer}
 .pane{display:none}.pane.on{display:block}
 .circ{display:grid;grid-template-columns:auto 44px minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .circ input[type=radio]{width:20px;height:20px;accent-color:var(--acc)}
-.circ input[type=color]{width:40px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--bg)}
+.circ input[type=color]{width:38px;height:38px;border:0;border-radius:8px;padding:0;background:none;cursor:pointer}
+.circ input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.circ input[type=color]::-webkit-color-swatch{border:1px solid #0002;border-radius:8px}
+.circ input[type=color]::-moz-color-swatch{border:1px solid #0002;border-radius:8px}
 .circ .nm{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--chip);padding:0 8px;font-size:16px;width:100%}
-.circ .row2{grid-column:2/-1;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap}
-.circ .row2 select,.circ .row2 input{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--chip);padding:0 6px;font-size:16px}
-.circ .row2 input{width:64px}
+.circ .row2{grid-column:2/-1;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.circ .row2 select{width:66px;height:36px;border:1px solid var(--line);border-radius:8px;background-color:var(--chip);color:var(--ink);padding:0 22px 0 9px;font-size:15px;background-position:right 7px center}
+.circ .row2 .un{width:74px;height:36px}.circ .row2 .un input{font-size:15px}
+.circ .row2 .cbl{margin-left:auto}
+.circ .st{grid-column:2/-1;font-size:12.5px;color:var(--mute)}.circ .st.warn{color:var(--warn)}
 .circ .xb{border:0;background:none;color:var(--warn);font-size:13px;height:36px;padding:0 6px}
 .f{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;font-size:14px;margin:8px 0}
 .f input[type=range]{padding:0;background:none;border:0}
 h3.sec{font-size:14px;margin:18px 0 6px}
-table{width:100%;border-collapse:collapse;font-size:14px}
+table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:12.5px;color:var(--mute);font-weight:600}
+td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0}
 td.n,th.n{text-align:right;white-space:nowrap}
 tr.tot td{font-weight:700;border-bottom:0}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
@@ -125,24 +164,30 @@ dialog::backdrop{background:#0007}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 
-@media (max-width:860px){
+@media (max-width:1240px){.app{--pw:208px;grid-template-columns:var(--pw) minmax(0,1fr) 320px}.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:1024px){
+ .pgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
  .stage{grid-row:1}
- .side{position:fixed;left:0;right:0;bottom:0;max-height:68vh;z-index:20;border:0;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px #0004;transform:translateY(105%);transition:transform .22s;padding-bottom:env(safe-area-inset-bottom)}
- .side.open{transform:none}
+ .side{width:100%;max-width:640px;margin:0 auto;position:fixed;left:0;right:0;bottom:0;max-height:68vh;z-index:20;border:0;border-radius:16px 16px 0 0;transform:translateY(105%);transition:transform .22s;padding-bottom:env(safe-area-inset-bottom)}
+ .side.open{transform:none;box-shadow:0 -10px 40px #0004}
  body.dragging #pal{transform:translateY(92%)}
  .sh .x{display:inline-flex}
- .tools{position:static;grid-row:2;flex-direction:row;justify-content:space-around;padding:6px 8px max(6px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);gap:4px}
- .tools .t{flex:1;flex-direction:column;gap:2px;height:52px;font-size:11.5px;padding:0 2px;box-shadow:none;border-color:transparent;background:none}
+ .tools{position:static;grid-row:2;flex-direction:row;justify-content:space-around;padding:6px 8px max(6px,env(safe-area-inset-bottom));background:var(--bg);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;gap:4px}
+ .tools .t{flex:1;max-width:150px;flex-direction:column;justify-content:center;gap:2px;height:52px;font-size:11.5px;padding:0 2px;white-space:nowrap}
  .tools .t.on{background:var(--ink);color:var(--bg)}
  .t.mob{display:flex}
- .zoom .t span{display:none}
- .zoom{flex-direction:column}
- .modesw button{padding:0 9px;font-size:13.5px}
  .ctx{bottom:10px}
- #saved,.top .lbl-x{display:none}
- .brand span{display:none}
 }
+@media (max-width:640px){
+ .zoom{flex-direction:column}
+ .zoom .t{height:42px;min-width:42px}
+ .modesw button{padding:0 9px;font-size:13.5px}
+ #saved,.brand span,.top .sp,.tb .lbl-x{display:none}
+ .top{gap:6px}.tb{padding:0 9px}
+ #pname{max-width:none}
+}
+@media (max-width:359px){.modesw button{padding:0 6px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.side,.toast{transition:none}}
 </style>
 </head>
@@ -154,7 +199,7 @@ dialog::backdrop{background:#0007}
  <span class="sp"></span>
  <button class="tb" id="undo" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
  <button class="tb" id="redo" title="Làm lại (Ctrl+Shift+Z)" aria-label="Làm lại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>
- <button class="tb" id="projBtn">Bản vẽ</button>
+ <button class="tb" id="projBtn" aria-label="Bản vẽ" title="Bản vẽ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6a1 1 0 011-1h5l2 3h9a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg><span class="lbl-x">Bản vẽ</span></button>
  <button class="tb pri" id="expBtn">Xuất ảnh</button>
  <claude-share></claude-share>
 </header>
@@ -189,7 +234,7 @@ dialog::backdrop{background:#0007}
   <button class="t on" data-tool="sel" title="Chọn và di chuyển (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3l14 8-6 2-3 6z"/></svg>Chọn</button>
   <button class="t" data-tool="wire" title="Vẽ dây (W)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h5V5h5"/></svg>Vẽ dây</button>
   <button class="t" data-tool="scale" title="Đặt tỉ lệ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>Tỉ lệ</button>
-  <button class="t mob" data-open="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>Mạch, vật tư</button>
+  <button class="t mob" data-open="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>Vật tư</button>
  </div>
 
  <aside id="side" class="side" aria-label="Mạch và vật tư">
@@ -396,6 +441,11 @@ function setBG(){
 
 // ---------- context bar ----------
 let ctxKey='';
+const IC={rot:'<path d="M20 11a8 8 0 10-2.3 6.3M20 4v7h-7"/>',dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',back:'<path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/>',wire:'<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h5V5h5"/>',scale:'<rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>',l:'<path d="M19 12H5M11 6l-6 6 6 6"/>',r:'<path d="M5 12h14M13 6l6 6-6 6"/>',u:'<path d="M12 19V5M6 11l6-6 6 6"/>',d:'<path d="M12 5v14M6 13l6 6 6-6"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const ib=(id,k,label,cls='')=>`<button class="b ib ${cls}" id="${id}" title="${label}" aria-label="${label}">${ic(k)}${cls.includes('io')?'':`<span>${label}</span>`}</button>`;
+const cHead=(icon,title,acts,wrap)=>`<div class="ch${wrap?' wr':''}">${icon?`<span class="ci">${icon}</span>`:''}<span class="ct">${title}</span><span class="ca">${acts}</span></div>`;
+const fld=(label,body,cls='')=>`<label class="fl ${cls}"><span>${label}</span>${body}</label>`;
 const circOpts=v=>`<option value="">Không thuộc mạch</option>`+S.circuits.map(c=>`<option value="${esc(c.id)}"${c.id===v?' selected':''}>${esc(c.name)}</option>`).join('');
 function updateCtx(){
  if(mode!=='plan')return panelCtx();
@@ -403,22 +453,18 @@ function updateCtx(){
  if(key===ctxKey){if(sel&&sel.k==='w'){const e=$('#wlen');if(e)e.textContent=lenTxt(wire(sel.id));}if(tool==='wire'){const e=$('#wpts');if(e)e.textContent=draft?`${draft.length} điểm`:'';}return;}
  ctxKey=key;let h='';
  if(tool==='wire'){
-  h=`<span class="lbl">Vẽ dây</span><select id="cxAct" aria-label="Mạch">${circOpts(S.active).replace('<option value="">Không thuộc mạch</option>','')}</select>
-  <label class="chk"><input type="checkbox" id="cxOrtho"${S.ortho?' checked':''}>Vuông góc</label><span id="wpts" class="lbl" style="font-weight:400;color:var(--mute)"></span>
-  <span style="flex:1"></span><button class="b" id="cxBack">Bỏ điểm cuối</button><button class="b" id="cxCancel">Hủy</button><button class="b pri" id="cxDone">Xong</button>
-  <span class="hint">Chạm từng điểm trên bản vẽ. Chạm gần thiết bị để nối vào nó. Chạm lại điểm cuối hoặc bấm Xong để kết thúc. Kéo một ngón để di chuyển bản vẽ.</span>`;
+  h=cHead(ic('wire'),`Vẽ dây<small id="wpts"></small>`,ib('cxBack','back','Bỏ điểm cuối')+`<button class="b" id="cxCancel">Hủy</button><button class="b pri" id="cxDone">Xong</button>`)
+  +`<div class="cf">${fld('Mạch',`<select id="cxAct" aria-label="Mạch">${circOpts(S.active).replace('<option value="">Không thuộc mạch</option>','')}</select>`)}<label class="chk"><input type="checkbox" id="cxOrtho"${S.ortho?' checked':''}>Vuông góc</label></div>
+  <span class="hint">Chạm từng điểm trên bản vẽ. Chạm gần thiết bị để nối vào nó. Chạm lại điểm cuối hoặc bấm Xong để kết thúc.</span>`;
  }else if(tool==='scale'){
-  h=`<span class="lbl">Đặt tỉ lệ</span><span style="flex:1"></span><button class="b" id="cxCancel">Hủy</button><span class="hint">Chạm vào 2 điểm có khoảng cách thật đã biết, ví dụ hai đầu một bức tường, rồi nhập số mét.</span>`;
+  h=cHead(ic('scale'),'Đặt tỉ lệ','<button class="b" id="cxCancel">Hủy</button>')+`<span class="hint">Chạm vào 2 điểm có khoảng cách thật đã biết, ví dụ hai đầu một bức tường, rồi nhập số mét.</span>`;
  }else if(sel&&sel.k==='i'){
   const it=item(sel.id);if(!it){sel=null;ctx.hidden=true;ctxKey='';return;}
-  h=`<span class="lbl">${esc(T[it.t].n)}</span><input type="text" id="cxLabel" placeholder="Ghi chú, ví dụ: Ổ bàn làm việc" value="${esc(it.label||'')}" aria-label="Ghi chú">
-  <select id="cxCirc" aria-label="Mạch">${circOpts(it.c)}</select>
-  <label class="chk"><input type="number" id="cxP" min="0" step="10" inputmode="numeric" value="${it.p||0}" aria-label="Công suất"> W</label>
-  <span style="flex:1"></span><button class="b" id="cxRot">Xoay 90°</button><button class="b" id="cxDup">Nhân bản</button><button class="b del" id="cxDel">Xóa</button>`;
+  h=cHead(`<svg viewBox="-22 -22 44 44">${symG(it.t)}</svg>`,esc(T[it.t].n),ib('cxRot','rot','Xoay 90°')+ib('cxDup','dup','Nhân bản')+ib('cxDel','del','Xóa','del'))
+  +`<div class="cf">${fld('Ghi chú',`<input type="text" id="cxLabel" placeholder="Ví dụ: Ổ bàn làm việc" value="${esc(it.label||'')}" aria-label="Ghi chú">`,'lg')}${fld('Mạch',`<select id="cxCirc" aria-label="Mạch">${circOpts(it.c)}</select>`)}${fld('Công suất',`<span class="un"><input type="number" id="cxP" min="0" step="10" inputmode="numeric" value="${it.p||0}" aria-label="Công suất">W</span>`,'sm')}</div>`;
  }else if(sel&&sel.k==='w'){
   const w=wire(sel.id);if(!w){sel=null;ctx.hidden=true;ctxKey='';return;}
-  h=`<span class="lbl">Đoạn dây</span><select id="cxWc" aria-label="Mạch">${circOpts(w.c)}</select><span id="wlen" class="lbl" style="font-weight:400"></span>
-  <span style="flex:1"></span><button class="b del" id="cxDel">Xóa</button><span class="hint">Kéo các nút tròn để sửa đường dây.</span>`;
+  h=cHead(ic('wire'),`Đoạn dây<small id="wlen"></small>`,ib('cxDel','del','Xóa','del'))+`<div class="cf">${fld('Mạch',`<select id="cxWc" aria-label="Mạch">${circOpts(w.c)}</select>`)}</div><span class="hint">Kéo các nút tròn để sửa đường dây.</span>`;
  }
  ctx.hidden=!h;ctx.innerHTML=h;
  if(sel&&sel.k==='w'){const e=$('#wlen');if(e)e.textContent=lenTxt(wire(sel.id));}
@@ -524,7 +570,7 @@ svg.addEventListener('dblclick',e=>{if(tool==='wire'&&draft)finishWire();});
 svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0015)));},{passive:false});
 function zoomAt(cx,cy,fac){const r=svg.getBoundingClientRect(),w=toW(cx,cy),k=clampK(view.k*fac);view={k,x:cx-r.left-w.x*k,y:cy-r.top-w.y*k};applyView();}
 function zoomC(fac){const r=svg.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,fac);}
-function fit(){const r=svg.getBoundingClientRect();if(!r.width||!S)return;const b=bounds(mode),T0=60,hh=Math.max(100,r.height-T0-(mode==='plan'?10:130));const k=Math.min(r.width/b.w,hh/b.h)*0.95;view={k,x:(r.width-b.w*k)/2-b.x*k,y:T0+(hh-b.h*k)/2-b.y*k};applyView();}
+function fit(){const r=svg.getBoundingClientRect();if(!r.width||!S)return;const b=bounds(mode),T0=60,R=r.width<500?218:184,hh=Math.max(100,r.height-T0-(mode==='plan'?10:R));const k=Math.min(r.width/b.w,hh/b.h)*0.95;view={k,x:(r.width-b.w*k)/2-b.x*k,y:Math.max(T0,Math.min(T0+(hh-b.h*k)/2,r.height-R-b.h*k))-b.y*k};applyView();}
 $('#zin').onclick=()=>zoomC(1.3);$('#zout').onclick=()=>zoomC(1/1.3);$('#zfit').onclick=fit;
 
 function addPt(w){
@@ -565,7 +611,7 @@ function renderPal(){
  $('#palList').innerHTML=GROUPS.map((g,gi)=>{
   const its=Object.entries(T).filter(([k,t])=>t.g===gi&&(!q||norm(t.n).includes(q)));
   if(!its.length)return'';
-  return`<div class="pg"><h3>${g}</h3><div class="pgrid">${its.map(([k,t])=>`<button class="pi" data-t="${k}"><svg viewBox="-22 -22 44 44" color="#15181c">${symG(k)}</svg><span>${t.n}</span></button>`).join('')}</div></div>`;
+  return`<div class="pg"><h3>${g}</h3><div class="pgrid">${its.map(([k,t])=>`<button class="pi" data-t="${k}"><svg class="sy" viewBox="-22 -22 44 44" color="#15181c">${symG(k)}</svg><span>${t.n}</span></button>`).join('')}</div></div>`;
  }).join('')||'<p class="note">Không thấy ký hiệu nào.</p>';
 }
 $('#palq').addEventListener('input',renderPal);
@@ -605,7 +651,7 @@ function renderCircs(){
   <input type="color" value="${esc(c.color)}" data-k="color" aria-label="Màu">
   <input class="nm" value="${esc(c.name)}" data-k="name" aria-label="Tên mạch">
   <button class="xb" data-del>Xóa</button>
-  <div class="row2">Dây <select data-k="mm">${MM.map(m=>`<option${m===String(c.mm)?' selected':''}>${m}</option>`).join('')}</select> mm² · CB <input type="number" min="1" step="1" inputmode="numeric" data-k="cb" value="${esc(c.cb)}"> A${S.panel&&c.id!=='m'?(Object.values(S.panel.devs).some(d=>d.c===c.id)?' · có CB trong tủ':' · <span class="warn">chưa có CB trong tủ</span>'):''}</div></div>`).join('');
+  <div class="row2">Dây <select data-k="mm">${MM.map(m=>`<option${m===String(c.mm)?' selected':''}>${m}</option>`).join('')}</select> mm² <span class="cbl">CB</span><span class="un"><input type="number" min="1" step="1" inputmode="numeric" data-k="cb" value="${esc(c.cb)}" aria-label="CB">A</span></div>${S.panel&&c.id!=='m'?(Object.values(S.panel.devs).some(d=>d.c===c.id)?'<div class="st">Đã có CB trong tủ</div>':'<div class="st warn">Chưa có CB trong tủ</div>'):''}</div>`).join('');
 }
 const cl=$('#circList');
 cl.addEventListener('focusin',e=>{if(e.target.dataset.k)push();});
@@ -820,21 +866,18 @@ function panelCtx(){
  if(key===ctxKey)return;ctxKey=key;let h='';
  if(d){
   const t=PT[d.t],desc=descendants(d.id);
-  h=`<span class="lbl">${esc(t.n)}</span><select id="cxPt" aria-label="Loại thiết bị">${Object.entries(PT).map(([k,v])=>`<option value="${k}"${k===d.t?' selected':''}>${esc(v.n)}</option>`).join('')}</select>`;
-  if(!t.bar&&d.t!=='spd')h+=`<label class="chk"><input type="number" id="cxPa" min="1" step="1" inputmode="numeric" value="${esc(pRating(d))}" aria-label="Dòng định mức"> A</label>`;
-  if(d.t==='rccb'||d.t==='rcbo')h+=`<select id="cxPma" aria-label="Dòng rò">${[10,30,100,300].map(v=>`<option${+d.ma===v?' selected':''}>${v}</option>`).join('')}</select><span>mA</span>`;
-  if(t.out)h+=`<select id="cxPc" aria-label="Mạch">${'<option value="">Dự phòng (chưa gán mạch)</option>'+S.circuits.map(c=>`<option value="${esc(c.id)}"${c.id===d.c?' selected':''}>${esc(c.name)}</option>`).join('')}</select>`;
-  if(!t.bar)h+=`<label class="chk">Nguồn từ <select id="cxPf" aria-label="Nguồn cấp">${'<option value="">Công tơ (trực tiếp)</option>'+Object.values(P.devs).filter(o=>PT[o.t].feeder&&!desc.has(o.id)).map(o=>`<option value="${esc(o.id)}"${o.id===d.feed?' selected':''}>${esc(pFull(o))}</option>`).join('')}</select></label>`;
-  h+=`<input type="text" id="cxPl" placeholder="Tên riêng (không bắt buộc)" value="${esc(d.label||'')}" aria-label="Tên riêng">`;
-  if(mode==='front')h+=`<span style="flex:1"></span><button class="b" id="cxPL">← Trái</button><button class="b" id="cxPR">Phải →</button><button class="b" id="cxPU">Lên ray</button><button class="b" id="cxPD">Xuống ray</button>`;
-  h+=`<button class="b del" id="cxPDel">Xóa</button>`;
+  h=cHead(devIcon(d.t),esc(t.n),(mode==='front'?ib('cxPL','l','Sang trái','io')+ib('cxPR','r','Sang phải','io')+ib('cxPU','u','Lên ray','io')+ib('cxPD','d','Xuống ray','io'):'')+ib('cxPDel','del','Xóa','del'),mode==='front')+'<div class="cf">';
+  h+=fld('Loại',`<select id="cxPt" aria-label="Loại thiết bị">${Object.entries(PT).map(([k,v])=>`<option value="${k}"${k===d.t?' selected':''}>${esc(v.n)}</option>`).join('')}</select>`);
+  if(!t.bar&&d.t!=='spd')h+=fld('Định mức',`<span class="un"><input type="number" id="cxPa" min="1" step="1" inputmode="numeric" value="${esc(pRating(d))}" aria-label="Dòng định mức">A</span>`,'sm');
+  if(d.t==='rccb'||d.t==='rcbo')h+=fld('Dòng rò',`<select id="cxPma" aria-label="Dòng rò">${[10,30,100,300].map(v=>`<option value="${v}"${+d.ma===v?' selected':''}>${v} mA</option>`).join('')}</select>`,'sm');
+  if(t.out)h+=fld('Mạch',`<select id="cxPc" aria-label="Mạch">${'<option value="">Dự phòng (chưa gán mạch)</option>'+S.circuits.map(c=>`<option value="${esc(c.id)}"${c.id===d.c?' selected':''}>${esc(c.name)}</option>`).join('')}</select>`);
+  if(!t.bar)h+=fld('Nguồn từ',`<select id="cxPf" aria-label="Nguồn cấp">${'<option value="">Công tơ (trực tiếp)</option>'+Object.values(P.devs).filter(o=>PT[o.t].feeder&&!desc.has(o.id)).map(o=>`<option value="${esc(o.id)}"${o.id===d.feed?' selected':''}>${esc(pFull(o))}</option>`).join('')}</select>`);
+  h+=fld('Tên riêng',`<input type="text" id="cxPl" placeholder="Không bắt buộc" value="${esc(d.label||'')}" aria-label="Tên riêng">`)+'</div>';
   if(t.out&&d.c)h+=`<span class="hint">Dòng định mức này cũng là CB của mạch ${esc(circ(d.c)?.name||'')} trong thẻ Mạch điện.</span>`;
  }else{
   const n=Object.keys(P.devs).length;
-  h=`<span class="lbl">${mode==='front'?'Mặt tủ điện':'Sơ đồ một sợi'}</span><span style="color:var(--mute);font-size:14px">${n} thiết bị · ${P.rails.length} thanh ray</span><span style="flex:1"></span>`;
-  if(mode==='front')h+=`<button class="b" id="cxRailAdd">Thêm thanh ray</button><button class="b" id="cxRailDel">Bớt thanh ray trống</button>`;
-  h+=`<button class="b" id="cxGen">Tạo lại từ các mạch</button>`;
-  h+=`<span class="hint${un.length?' warn':''}">${un.length?'Mạch chưa có CB trong tủ: '+un.map(c=>esc(c.name)).join(', ')+'.':(mode==='front'?'Kéo thiết bị từ bảng bên trái (trên điện thoại: nút Thiết bị) vào thanh ray. Chạm vào thiết bị để chỉnh nguồn cấp và mạch.':'Sơ đồ tự vẽ theo nguồn cấp của từng thiết bị trong tủ. Chạm vào một nhánh để chỉnh.')}</span>`;
+  h=cHead('',`${mode==='front'?'Mặt tủ điện':'Sơ đồ một sợi'}<small>${n} thiết bị · ${P.rails.length} thanh ray</small>`,(mode==='front'?`<button class="b" id="cxRailAdd">Thêm ray</button><button class="b" id="cxRailDel">Bớt ray trống</button>`:'')+`<button class="b" id="cxGen">Tạo lại từ các mạch</button>`,true);
+  h+=`<span class="hint${un.length?' warn':''}">${un.length?'Mạch chưa có CB trong tủ: '+un.map(c=>esc(c.name)).join(', ')+'.':(mode==='front'?'Kéo thiết bị từ bảng bên trái (trên điện thoại: nút Ký hiệu) vào thanh ray. Chạm vào thiết bị để chỉnh nguồn cấp và mạch.':'Sơ đồ tự vẽ theo nguồn cấp của từng thiết bị trong tủ. Chạm vào một nhánh để chỉnh.')}</span>`;
  }
  const cx=$('#ctx');cx.hidden=false;cx.innerHTML=h;
 }
