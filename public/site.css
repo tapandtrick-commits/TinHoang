@@ -1,4 +1,4 @@
-:root{color-scheme:light;--dam:#0a3640;--vang:#ffcb2e;--nhat:#e3f0ed;--mo:#47646a;--ke:#b5cdca}
+:root{color-scheme:light;--dam:#0a3640;--vang:#ffcb2e;--mo:#47646a;--ke:#b5cdca}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--dam);font:17px/1.55 "Be Vietnam Pro",system-ui,Arial,sans-serif}

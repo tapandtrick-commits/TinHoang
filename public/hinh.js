@@ -24,8 +24,8 @@ const HINH = (() => {
     const moi = i > 1, c = k => moi ? M[k] : M.cu;
     let h = `<g fill="none" stroke="${K}" stroke-width="7"><path d="M40 236V24H560V236M560 286V334H40V294"/><path stroke-width="5" d="M230 24V232H250M292 232H390V212M390 24V162M390 150H410M448 150H560"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round">`;
     h += moi
-      ? veo(D.den, M.den) + veo([...D.o1, ...(i > 2 ? [...D.o2r, ...D.o3r] : [...D.o2, ...D.o3]), ...D.may], M.o) + veo(D.lanh, M.lanh) + veo(D.nong, M.nong) + veo(D.bep, M.bep) + veo([...D.dat, ...D.datBep, ...(i > 2 ? D.datO : [])], M.dat, 2.5)
-      : veo(D.cu, M.cu) + (i ? veo(D.dat, M.dat, 2.5) : '');
+      ? veo(D.den, M.den) + veo([...D.o1, ...(i > 2 ? [...D.o2r, ...D.o3r] : [...D.o2, ...D.o3]), ...D.may], M.o) + veo(D.lanh, M.lanh) + veo(D.nong, M.nong) + veo(D.bep, M.bep) + veo([...D.dat, ...D.datBep, ...(i > 2 ? D.datO : [])], M.dat, 3)
+      : veo(D.cu, M.cu) + (i ? veo(D.dat, M.dat, 3) : '');
     h += '</g>' + den(135, 150, c('den')) + den(310, 140, c('den')) + den(478, 190, c('den'));
     [[70, 290], [212, 290], [366, 204], [410, 304]].forEach(p => h += oc(...p, c('o')));
     h += g(310, 58, c('lanh'), may.lanh) + g(420, 60, c('o'), may.giat) + g(528, 60, c('nong'), may.nong) + g(520, 304, c('bep'), may.bep);
@@ -41,14 +41,14 @@ const HINH = (() => {
   };
   function tu(i) {
     const R = K_TU[i], w = 30, H = 76, B = 40 + R.length * H, y0 = 268 - B;
-    let h = `<rect x="35" y="${y0}" width="230" height="${B}" rx="10" fill="#fff" stroke="#0a3640" stroke-width="5"/>`;
+    let h = `<rect x="35" y="${y0}" width="230" height="${B}" rx="10" fill="#0a3640"/>`;
     R.forEach((r, j) => {
       const y = y0 + 27 + j * H; let x = 60;
-      h += `<rect x="48" y="${y + 25}" width="204" height="9" fill="#a9bfc3"/>`;
+      h += `<rect x="48" y="${y + 25}" width="204" height="9" fill="#7f9da2"/>`;
       r.forEach(([m, c, rcd]) => {
         const W = m * w, cx = x + W / 2;
-        h += c === null ? `<rect x="${x + 2}" y="${y}" width="${W - 4}" height="60" rx="4" fill="#fff" stroke="#0a3640" stroke-width="2" stroke-dasharray="5 5"/>`
-          : `<rect x="${x + 1.5}" y="${y}" width="${W - 3}" height="60" rx="4" fill="#eef5f4" stroke="#0a3640" stroke-width="2.5"/><rect x="${cx - 6}" y="${y + 17}" width="12" height="26" rx="3" fill="${c}"/>${rcd ? `<circle cx="${x + W - 11}" cy="${y + 48}" r="5" fill="#ffcb2e" stroke="#0a3640" stroke-width="1.5"/>` : ''}`;
+        h += c === null ? `<rect x="${x + 2}" y="${y}" width="${W - 4}" height="60" rx="4" fill="#0a3640" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>`
+          : `<rect x="${x + 1.5}" y="${y}" width="${W - 3}" height="60" rx="4" fill="#fff"/><rect x="${cx - 6}" y="${y + 17}" width="12" height="26" rx="3" fill="${c}"/>${rcd ? `<circle cx="${x + W - 11}" cy="${y + 48}" r="5" fill="#ffcb2e" stroke="#0a3640" stroke-width="1.5"/>` : ''}`;
         x += W;
       });
     });
